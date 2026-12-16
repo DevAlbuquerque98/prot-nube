@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio de encomendas · Nube Café · Macarons em Brasília</title>
+<meta name="description" content="Cardápio de encomendas 2026 da Nube: macarons tradicionais, mini e petit four, personalizados, lembrancinhas, torres, tortas, bolos e caixas presente.">
+<link rel="icon" href="assets/img/logo-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/nube.css"><link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="hdr"></div>
+<section class="blk" style="padding:40px 0 10px"><div class="wrap">
+  <span class="eyebrow">Cardápio de encomendas 2026</span>
+  <h1 style="font-size:clamp(28px,4vw,42px)">Tudo o que a Nube faz, com preço.</h1>
+  <p class="muted" style="max-width:640px">Pedidos com pagamento antecipado para garantir a vaga na agenda. Retirada na CLS 216 ou na 910 Sul. Itens personalizados são aprovados pela equipe antes do pagamento.</p>
+</div></section>
+<div class="wrap"><div class="menu-nav" id="mnav"></div><div id="menu"></div></div>
+<div id="ftr"></div>
+<script src="assets/js/data.js"></script><script src="assets/js/core.js"></script><script src="assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const N=NUBE,p=N.price,b=U.brl;
+  const L=(nome,sub,val)=>`<div class="ln"><div>${nome}${sub?`<span>${sub}</span>`:''}</div><b>${val}</b></div>`;
+  const sec=[
+    ['macarons','Macarons','torre-colorida.jpg',[
+      L('Tradicional · 4,5 cm','1 a 49 unidades',b(p('mac-trad-1'))+' un'),L('','50 a 99 unidades',b(p('mac-trad-50'))+' un'),L('','100 a 499 unidades',b(p('mac-trad-100'))+' un'),L('','500 unidades ou mais',b(p('mac-trad-500'))+' un'),
+      L('Mini · 3,5 cm','a partir de 15 unidades, mesma cor',b(p('mac-mini-15'))+' un'),L('','100 unidades ou mais',b(p('mac-mini-100'))+' un'),
+      L('Petit four · 2 cm','a partir de 30 unidades, mesma cor',b(p('mac-petit'))+' un'),L('Big · 6,5 cm','',`sob consulta`)],
+      ['A cor não interfere no sabor.','Cores fora do cardápio: mínimo de 10 por cor, + '+b(p('mac-cor-extra'))+' por unidade.','Sabor Chokito: + '+b(p('mac-chokito'))+' por unidade.']],
+    ['personalizados','Personalizados','macarons-escritos.jpg',[L('Escrita simples','feita à mão','a partir de '+b(p('pers-escrita'))+' un'),L('Formato especial','','a partir de '+b(p('pers-formato'))+' un'),L('Desenhos','','a partir de '+b(p('pers-desenho'))+' un'),L('Logo da empresa','impressora de alimentos','orçamento')],
+      ['Só no tamanho tradicional, pedido mínimo de 10 unidades.','Envie suas referências: o valor final é confirmado pela equipe.']],
+    ['lembrancinhas','Lembrancinhas','esferas-natal.jpg',[L('Tradicional · 1 macaron','acetato com laço de fita',b(p('lemb-t-1'))),L('Tradicional · 2 macarons','',b(p('lemb-t-2'))),L('Tradicional · 3 macarons','',b(p('lemb-t-3'))),L('Tradicional · 4 macarons','',b(p('lemb-t-4'))),
+      L('Personalizada · 1 / 2 / 3 / 4','',`a partir de ${b(p('lemb-p-1'))} / ${b(p('lemb-p-2'))} / ${b(p('lemb-p-3'))} / ${b(p('lemb-p-4'))}`),L('Personalizada · 6 / 8','',`a partir de ${b(p('lemb-p-6'))} / ${b(p('lemb-p-8'))}`)],['Tags ou luvas personalizadas: consulte prazo e orçamento.']],
+    ['torre','Torre de macarons','torre-branca-loja.jpg',Object.entries(N.torreQtd).map(([a,q])=>L(a+' andares',q+' macarons',b(p('torre-'+a)))),
+      ['Entregue desmontada, com instruções de montagem pelo WhatsApp.','Entrega e montagem no local: sob consulta.','Devolveu a estrutura limpa e sem avarias? Ganhe uma caixa com 6 macarons.']],
+    ['torta','Tortas','torta-casinha.jpg',[L('Torta de macarons · 9','',b(p('torta-mac-9'))),L('Torta de macarons · 25','',b(p('torta-mac-25'))),L('Torta Número · tradicional','25 cm · 10 a 15 pessoas',b(p('tnum-trad'))),L('Torta Número · reduzida','20 cm · 5 a 8 pessoas',b(p('tnum-red')))],
+      ['Torta Número também em letras e formas simples, com até 4 macarons, suspiros, chocolates e confeitos.','Massas: chocolate ou baunilha · Recheios: '+N.tnumRecheios.join(', ')+'.']],
+    ['bolo','Bolos','bolo-escrito.jpg',N.bolos.map(x=>L('Bolo '+x.nome,x.diam+' · '+x.pessoas+' · '+x.camadas+' camada'+(x.camadas>1?'s':'')+' de recheio',b(p('bolo-'+x.id)))).concat([L('Decorações extras','macaron '+b(p('ext-macaron'))+' · lasca '+b(p('ext-lasca'))+' · listras '+b(p('ext-listras'))+' · drip a partir de '+b(p('ext-drip'))+' · vintage a partir de '+b(p('ext-vintage'))+' · flores a partir de '+b(p('ext-flores')),'')]),
+      ['Escolha o tamanho, depois o sabor e finalize com a decoração. Todos cobertos de buttercream.','PP, P, M e G já incluem até 6 macarons na decoração.','Massas: chocolate, baunilha, limão e o melhor Red Velvet de Brasília.']],
+    ['presentes','Para presentear','casinha-gengibre.jpg',[L('Caixa 5 macarons','',b(p('caixa-5'))),L('Caixa 6 macarons','',b(p('caixa-6'))),L('Caixa 10 macarons','',b(p('caixa-10'))),L('Caixa 12 macarons','',b(p('caixa-12'))),L('Caixa 18 macarons','',b(p('caixa-18'))),L('Caixa torre · 46 macarons','sabores e cores à sua escolha',b(p('caixa-torre-46'))),L('Combo Doce','1 mini bolo + 3 macarons + 2 trufas',b(p('combo-doce'))),L('Kits de Natal','latas, esferas e caixa casinha','consulte')],[]]
+  ];
+  document.getElementById('mnav').innerHTML=sec.map(s=>`<a class="chip" href="#${s[0]}">${s[1]}</a>`).join('');
+  document.getElementById('menu').innerHTML=sec.map(s=>`<div class="menu-cat" id="${s[0]}"><div class="hd"><img src="assets/img/${s[2]}" alt="${s[1]}" loading="lazy"><div><h2>${s[1]}</h2><div class="ptab">${s[3].join('')}</div>${s[4].length?`<ul class="regras">${s[4].map(r=>`<li>${r}</li>`).join('')}</ul>`:''}<p style="margin-top:14px"><a class="btn btn-p btn-sm" href="montar.html#${s[0]==='presentes'?'caixa':s[0]}">Montar este pedido</a></p></div></div></div>`).join('');
+});
+</script>
+</body>
+</html>
