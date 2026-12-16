@@ -48,6 +48,7 @@ const P = {
   olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   refresh:'<path d="M20 11a8 8 0 0 0-14.3-4.3L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4.3L20 15M20 20v-5h-5"/>',
   insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.4"/>',
   editar:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'
 };
 const ic = (n,cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
@@ -116,7 +117,7 @@ function seed(){
       let st = d<0 ? 'retirado' : d===0 ? pick(['pago','producao','pronto','pronto','retirado']) : d<=2 ? pick(['pago','producao','producao','pago','pago','sinal']) : pick(['pago','pago','pago','sinal','aprovacao']);
       if(st==='aprovacao' && !itens.some(i=>i.tipo==='personalizados')) st='pago';
       const h=pick(['10:30','11:00','12:00','14:00','15:30','16:00','17:00','18:00']);
-      const criado=addDays(dia,-int(2,9)); const pagoEm = st==='sinal'||st==='aprovacao'?null:iso(addDays(criado,R()<.7?0:1));
+      let criado=addDays(dia,-int(2,9)); if(criado>t0) criado=new Date(t0); let pagoEm = st==='sinal'||st==='aprovacao'?null:iso(addDays(criado,R()<.7?0:1)); if(pagoEm&&pagoEm>iso(t0)) pagoEm=iso(t0);
       enc.push({id:'e'+(++num),num,criado:iso(criado),clienteId:c.id,cliente:c.nome,whats:c.whats,loja:R()<.62?'cls216':'910sul',retirada:iso(dia),hora:dia.getDay()===1&&h<'12:00'?'14:00':h,
         itens,total:Math.round(total*100)/100,status:st,canal:R()<.58?'site':'whatsapp',ocasiao:c.ocasiao,
         pagamento:pagoEm?{metodo:R()<.8?'Pix':'Link cartão',em:pagoEm,auto:R()<.6}:null,hist:[]});
@@ -182,7 +183,7 @@ function seed(){
 
   // financeiro: série diária do mês corrente (até ontem) e 12 meses
   const sazon=[0.8,0.85,0.95,1.15,1.22,1.05,0.9,0.95,0.97,1.0,1.06,1.5];
-  const base=85000, metaMes=Math.round(base*sazon[mes]/1000)*1000;
+  const base=98000, metaMes=Math.round(base*sazon[mes]/1000)*1000;
   const diasMes=new Date(ano,mes+1,0).getDate();
   const diario=[];
   for(let d=1; d<diaHoje; d++){

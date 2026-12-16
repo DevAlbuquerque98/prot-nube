@@ -63,7 +63,7 @@ P.fin=function(){
   const fator = P.LF==='todas'?1:P.LF==='cls216'?.6:.4;
   const meta=F.metaMes*fator;
   const proj = tot/(dia-0.4)*F.diasMes;
-  const fixosMes={'Folha de pagamento (com encargos)':26500,'Aluguel e condomínio':9800,'Energia, água e gás':2900,'Marketing e Instagram':1800,'Contador e sistemas':1400,'Manutenção e outros':1600};
+  const fixosMes={'Folha de pagamento (com encargos)':23500,'Aluguel e condomínio':9800,'Energia, água e gás':2900,'Marketing e Instagram':1800,'Contador e sistemas':1400,'Manutenção e outros':1600};
   for(const k in fixosMes) fixosMes[k]=Math.round(fixosMes[k]*fator);
   const fixosTot=Object.values(fixosMes).reduce((a,b)=>a+b,0);
   const fixosProp=fixosTot*dia/F.diasMes;
