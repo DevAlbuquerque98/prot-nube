@@ -141,3 +141,5 @@ footer.ft .cp{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 @media (max-width:600px){ .pixbox{grid-template-columns:1fr;justify-items:center;text-align:center} }
 .ok-big{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
 .ok-big svg{width:32px;height:32px}
+.sobre .sobre-logo{border-radius:24px;aspect-ratio:4/3;background:var(--rosa-bg);display:grid;place-items:center;padding:12%}
+.sobre .sobre-logo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
